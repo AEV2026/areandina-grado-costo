@@ -317,7 +317,16 @@ async function tryLoadFromSheets() {
 }
 tryLoadFromSheets();
 
-function cell(row, idx) {
+function formatCOP(val) {
+  if (!val || String(val).trim() === '') return 'Consultar';
+  const str = String(val).trim();
+  if (/^\$[\d\.]+$/.test(str)) return str;
+  const clean = str.replace(/[^\d.]/g, '');
+  const num = parseFloat(clean);
+  if (isNaN(num) || num === 0) return str;
+  return '$' + Math.round(num).toLocaleString('es-CO');
+}
+  function cell(row, idx) {
   return row.c[idx] && row.c[idx].v ? String(row.c[idx].v).trim() : '';
 }
 function getTipo(nombre) {
@@ -371,7 +380,7 @@ function renderCards(data) {
         <div class="card-badges">${tb}${mb}</div>
         <h3>${d.nombre}</h3>
         <div class="card-info">
-          <div class="info-row"><span class="info-icon">💰</span><div><div class="info-label">Valor matrícula</div><div class="info-value hl">${d.valor||'Consultar'}</div></div></div>
+          <div class="info-row"><span class="info-icon">💰</span><div><div class="info-label">Valor matrícula</div><div class="info-value hl">${formatCOP(d.valor)}</div></div></div>
           <div class="info-row"><span class="info-icon">⏰</span><div><div class="info-label">Fecha límite de inscripción</div><div class="info-value fecha-limite">${d.fechaLimite||'—'}</div></div></div>
           <div class="info-row"><span class="info-icon">📅</span><div><div class="info-label">Fecha de inicio</div><div class="info-value">${d.fechaInicio||'—'}</div></div></div>
           <div class="info-row"><span class="info-icon">📋</span><div><div class="info-label">Horario</div><div class="info-value">${d.horario||'—'}</div></div></div>
