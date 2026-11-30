@@ -299,7 +299,7 @@ async function tryLoadFromSheets() {
     const text = await res.text();
     const json = JSON.parse(text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1));
     const rows = json.table.rows.filter(r => r.c[0] && r.c[0].v);
-    if (rows.length < 2) return; // si hay muy pocos datos, no reemplazar
+    if (rows.length < 1) return; // si hay muy pocos datos, no reemplazar
     allData = rows.map(r => ({
       nombre:      cell(r,0), asesora:     cell(r,1), fechaLimite: cell(r,2),
       fechaInicio: cell(r,3), valor:       cell(r,4), horario:     cell(r,5),
