@@ -1,9 +1,0 @@
-ACTUALIZACIÓN DE LA PÁGINA DE OPCIONES DE GRADO
-
-Sube index.html a la ubicación de tu página y conserva la carpeta assets junto a él.
-El archivo assets/afiche-opciones-grado.png contiene el afiche original convertido desde el PDF.
-
-El video se inserta desde Google Drive mediante el reproductor preview con autoplay y mute.
-Los navegadores suelen bloquear la reproducción automática con sonido; por eso se solicita iniciar silenciado.
-Verifica que el video de Drive permita el acceso a cualquier persona que tenga el enlace.
-Si Drive o el navegador no permiten el inicio automático, será necesario alojar el MP4 directamente en el sitio.
